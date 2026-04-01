@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 — 纽约禅学社联盟</title>
+  <meta name="description" content="纽约禅学社联盟应用隐私政策" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --matcha: #7A9458;
+      --matcha-light: #9AB87A;
+      --matcha-dark: #5E7A3A;
+      --incense: #8D7B68;
+      --cream: #FAF8F5;
+      --paper: #F5F0E8;
+      --text-primary: #2D2D2D;
+      --text-secondary: #52525B;
+      --text-muted: #8A8A8E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(250, 248, 245, 0.85);
+      border-bottom: 1px solid rgba(122, 148, 88, 0.12);
+    }
+    header.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.06); }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--matcha);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .logo-text {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--matcha-dark); }
+
+    /* ── Content ── */
+    .content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    .page-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .last-updated {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+    }
+
+    .policy-section {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(122,148,88,0.1);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 20px;
+      transition: border-color 0.3s;
+    }
+    .policy-section:hover {
+      border-color: rgba(122,148,88,0.25);
+    }
+
+    .policy-section h2 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .policy-section h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .policy-section p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 10px;
+    }
+
+    .policy-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .policy-section ul li {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .policy-section ul li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 11px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--matcha-light);
+    }
+
+    .toc {
+      background: rgba(122,148,88,0.06);
+      border: 1px solid rgba(122,148,88,0.12);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+    }
+    .toc-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .toc ol {
+      padding-left: 20px;
+    }
+    .toc ol li {
+      margin-bottom: 6px;
+    }
+    .toc ol li a {
+      font-size: 14px;
+      color: var(--matcha-dark);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc ol li a:hover {
+      color: var(--matcha);
+      text-decoration: underline;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 48px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(122,148,88,0.1);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--matcha-dark); }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .header-inner { padding: 12px 16px; }
+      .content { padding: 100px 16px 60px; }
+      .policy-section { padding: 24px; }
+    }
+    @media (max-width: 480px) {
+      .logo-text { font-size: 15px; }
+      nav { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🪷</div>
+        <span class="logo-text">纽约禅学社联盟</span>
+      </a>
+      <nav>
+        <a href="index.html">首页</a>
+        <a href="privacy.html" style="color: var(--matcha-dark);">隐私政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="content">
+    <h1 class="page-title">隐私政策</h1>
+    <p class="last-updated">最后更新日期：2026年3月30日</p>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+      <div class="toc-title">目录</div>
+      <ol>
+        <li><a href="#intro">简介</a></li>
+        <li><a href="#info-collect">我们收集的信息</a></li>
+        <li><a href="#how-use">我们如何使用您的信息</a></li>
+        <li><a href="#data-storage">数据存储与安全</a></li>
+        <li><a href="#offline">离线数据缓存</a></li>
+        <li><a href="#data-sharing">数据共享</a></li>
+        <li><a href="#children">未成年人保护</a></li>
+        <li><a href="#rights">您的权利</a></li>
+        <li><a href="#changes">政策变更</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ol>
+    </div>
+
+    <!-- 1. Introduction -->
+    <section class="policy-section" id="intro">
+      <h2>一、简介</h2>
+      <p>
+        纽约禅学社联盟（以下简称「我们」或「本应用」）重视您的隐私。本隐私政策说明您在使用「纽约禅学社联盟」移动应用程序（以下简称「本应用」）时，我们如何收集、使用、存储、共享和保护您的个人信息。
+      </p>
+      <p>
+        使用本应用即表示您已阅读并理解本隐私政策的全部内容。如您不同意本政策的任何条款，请停止使用本应用。
+      </p>
+    </section>
+
+    <!-- 2. Information We Collect -->
+    <section class="policy-section" id="info-collect">
+      <h2>二、我们收集的信息</h2>
+
+      <h3>2.1 账户信息</h3>
+      <p>
+        当您注册或使用账户时，我们会收集以下您主动提供的信息，用于身份识别、账户管理与个性化展示：
+      </p>
+      <ul>
+        <li>电子邮箱地址（用于登录验证）</li>
+        <li>用户名和头像（用于社区展示）</li>
+        <li>学校/身份信息（用于校历关联与社团归属）</li>
+        <li>邀请码（用于验证成员身份）</li>
+      </ul>
+
+      <h3>2.2 修行数据</h3>
+      <p>
+        我们会记录您在应用内产生的修行与使用数据，用于实现核心功能、展示进度并改进产品体验：
+      </p>
+      <ul>
+        <li>修行记录（静坐时长、诵经次数、念佛计数、持咒次数、礼佛次数）</li>
+        <li>打卡记录与连续修行天数</li>
+        <li>提醒设置与偏好配置</li>
+        <li>文章阅读历史、书签收藏、阅读笔记与划线标注</li>
+        <li>社区互动记录（帖子、点赞）</li>
+        <li>活动签到记录与挑战参与数据</li>
+        <li>用于 iOS 小组件展示的汇总数据快照</li>
+      </ul>
+
+      <h3>2.3 设备信息</h3>
+      <p>
+        我们可能收集以下设备信息，用于保障安全、排查故障和提升稳定性：
+      </p>
+      <ul>
+        <li>设备型号与操作系统版本</li>
+        <li>应用版本号与构建号</li>
+        <li>通知权限状态</li>
+        <li>崩溃日志与诊断信息（通过 Sentry 收集）</li>
+      </ul>
+      <p>
+        除非您主动授权，我们不会读取通讯录、相册或精确地理位置信息。
+      </p>
+
+      <h3>2.4 我们不收集的信息</h3>
+      <p>我们承诺不会收集以下信息：</p>
+      <ul>
+        <li>精确地理位置（GPS 坐标）</li>
+        <li>通讯录或联系人信息</li>
+        <li>短信、通话记录或其他通信内容</li>
+        <li>相册或相机内容（除用户主动上传头像外）</li>
+        <li>生物识别数据（指纹、面部识别等）</li>
+        <li>财务或支付信息</li>
+      </ul>
+    </section>
+
+    <!-- 3. How We Use Your Information -->
+    <section class="policy-section" id="how-use">
+      <h2>三、我们如何使用您的信息</h2>
+      <p>我们收集的信息仅用于以下目的：</p>
+      <ul>
+        <li>提供与维护核心服务（登录、数据同步、修行记录、提醒推送、小组件展示等）</li>
+        <li>生成和展示个人修行进度、统计数据与菩提树成长记录</li>
+        <li>根据阅读偏好推荐文章内容</li>
+        <li>支持社区功能（帖子发布、活动签到、排行榜）</li>
+        <li>进行安全防护与内容审核（用户名和头像的合规性检查）</li>
+        <li>故障诊断、性能优化与运营分析</li>
+        <li>响应您的反馈与支持请求</li>
+      </ul>
+      <p>我们不会将您的修行数据用于与本服务无关的广告投放或商业营销。</p>
+    </section>
+
+    <!-- 4. Data Storage and Security -->
+    <section class="policy-section" id="data-storage">
+      <h2>四、数据存储与安全</h2>
+
+      <h3>4.1 云端存储</h3>
+      <p>
+        您的业务数据托管在 Supabase 云基础设施上，我们采取以下措施保护数据安全：
+      </p>
+      <ul>
+        <li>数据库行级安全策略（Row Level Security），确保用户只能访问自己的数据</li>
+        <li>所有 API 通信使用 HTTPS 加密传输</li>
+        <li>定期数据备份</li>
+        <li>访问控制与权限管理</li>
+      </ul>
+
+      <h3>4.2 本地存储</h3>
+      <ul>
+        <li>登录状态与身份凭证保存在设备安全存储中（iOS Keychain / Android Secure Storage）</li>
+        <li>离线文章缓存保存在本地应用容器中</li>
+        <li>iOS 小组件展示数据通过 App Group 共享容器存储</li>
+        <li>语言偏好通过 AsyncStorage 本地持久化</li>
+      </ul>
+
+      <h3>4.3 安全措施</h3>
+      <ul>
+        <li>无密码登录（Email OTP 验证码），降低密码泄露风险</li>
+        <li>数据传输全程加密</li>
+        <li>内容审核采用失败即拒绝策略（fail-closed），确保审核系统不可用时仍能保护用户</li>
+        <li>我们持续改进技术与管理措施以降低安全风险</li>
+      </ul>
+      <p>
+        尽管我们采取了合理的安全措施，但没有任何互联网传输或电子存储方式是百分之百安全的。我们无法保证绝对的数据安全。
+      </p>
+    </section>
+
+    <!-- 5. Offline Data Caching -->
+    <section class="policy-section" id="offline">
+      <h2>五、离线数据缓存</h2>
+      <p>为了提供离线访问功能，本应用会在您的设备上本地缓存部分数据：</p>
+      <ul>
+        <li>您下载或浏览过的文章内容会缓存在本地应用容器中，以便离线阅读</li>
+        <li>您的基本账户信息（用户名、邮箱、角色）会缓存在本地，以便在无网络时仍可使用应用（缓存有效期最长 7 天）</li>
+        <li>TanStack Query 数据缓存用于提升应用响应速度和离线体验</li>
+      </ul>
+      <p>您可以随时通过以下方式移除本地缓存数据：</p>
+      <ul>
+        <li>在设备设置中清除应用数据</li>
+        <li>在应用内删除账户</li>
+        <li>卸载应用</li>
+      </ul>
+    </section>
+
+    <!-- 6. Data Sharing -->
+    <section class="policy-section" id="data-sharing">
+      <h2>六、数据共享</h2>
+      <p>
+        我们不会出售您的个人信息，也不会将您的修行数据用于与本服务无关的营销用途。
+      </p>
+      <p>
+        在提供服务所必需的范围内，我们可能与以下受托服务商共享必要数据：
+      </p>
+      <ul>
+        <li><strong>Supabase</strong> — 数据存储与用户认证</li>
+        <li><strong>Sentry</strong> — 应用错误监控与崩溃报告（仅收集崩溃相关的技术信息，不含修行数据）</li>
+        <li><strong>OpenAI</strong> — 用户名和头像的内容审核（仅发送待审核内容，不发送修行数据）</li>
+        <li><strong>OpenRouter</strong> — 文章搜索的语义嵌入生成（仅处理文章内容，不含用户个人数据）</li>
+        <li><strong>Expo / EAS</strong> — 应用构建与推送通知服务</li>
+      </ul>
+      <p>
+        我们要求上述服务商按照适用法律和合同义务处理数据。如法律法规要求（如司法机关的合法传票或法院命令），我们也可能依法披露相关信息。
+      </p>
+    </section>
+
+    <!-- 7. Children's Privacy -->
+    <section class="policy-section" id="children">
+      <h2>七、未成年人保护</h2>
+      <p>
+        本应用不面向 13 岁以下儿童。我们不会在知情的情况下收集 13 岁以下儿童的个人信息。如果您发现有 13 岁以下儿童向我们提供了个人信息，请通过下方联系方式与我们联系，我们将及时删除相关数据。
+      </p>
+    </section>
+
+    <!-- 8. Your Rights -->
+    <section class="policy-section" id="rights">
+      <h2>八、您的权利</h2>
+      <p>您对个人信息享有以下权利：</p>
+      <ul>
+        <li><strong>访问与查看</strong> — 您可以在应用内查看您的个人资料和修行数据</li>
+        <li><strong>修改与更正</strong> — 您可以随时修改用户名、头像等个人信息</li>
+        <li><strong>删除账户</strong> — 您可以在「个人档案 > 删除账户」中发起删除账号与所有相关数据</li>
+        <li><strong>数据导出</strong> — 如需导出您的数据，请通过邮件联系我们</li>
+        <li><strong>撤回同意</strong> — 您可以随时停止使用本应用，或联系我们撤回数据处理的同意</li>
+      </ul>
+      <p>
+        如果您居住在加州（CCPA）、欧盟/欧洲经济区（GDPR）或其他提供额外数据保护权利的司法管辖区，您可能享有额外的权利。请通过下方联系方式联系我们行使这些权利。
+      </p>
+    </section>
+
+    <!-- 9. Changes to This Policy -->
+    <section class="policy-section" id="changes">
+      <h2>九、政策变更</h2>
+      <p>
+        我们可能会不时更新本隐私政策。政策变更后，我们会在本页面更新「最后更新日期」，并在应用内发布通知。重大变更将通过应用内公告或电子邮件通知您。
+      </p>
+      <p>
+        继续使用本应用即表示您接受更新后的隐私政策。
+      </p>
+    </section>
+
+    <!-- 10. Contact Us -->
+    <section class="policy-section" id="contact">
+      <h2>十、联系我们</h2>
+      <p>
+        如果您对本隐私政策有任何疑问、意见或请求，请通过以下方式联系我们：
+      </p>
+      <ul>
+        <li>电子邮件：<a href="mailto:nyzenclub@gmail.com" style="color: var(--matcha-dark);">nyzenclub@gmail.com</a></li>
+      </ul>
+      <p>我们将尽力在收到请求后 30 天内回复。</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="mailto:nyzenclub@gmail.com">联系我们</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 纽约禅学社联盟. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>
