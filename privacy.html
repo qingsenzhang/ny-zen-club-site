@@ -1,255 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>隐私政策 — 纽约禅学社</title>
-  <meta name="description" content="纽约禅学社应用隐私政策" />
-  <link rel="icon" type="image/png" href="app-icon.png" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --matcha: #7A9458;
-      --matcha-light: #9AB87A;
-      --matcha-dark: #5E7A3A;
-      --incense: #8D7B68;
-      --cream: #FAF8F5;
-      --paper: #F5F0E8;
-      --text-primary: #2D2D2D;
-      --text-secondary: #52525B;
-      --text-muted: #8A8A8E;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-primary);
-      background: var(--cream);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Header ── */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: rgba(250, 248, 245, 0.85);
-      border-bottom: 1px solid rgba(122, 148, 88, 0.12);
-    }
-    header.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.06); }
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-    .logo-icon-img {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-    .logo-text {
-      font-family: 'Noto Serif SC', 'Songti SC', serif;
-      font-size: 18px;
-      font-weight: 700;
-    }
-    nav { display: flex; gap: 28px; align-items: center; }
-    nav a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--matcha-dark); }
-
-    /* ── Content ── */
-    .content {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 120px 24px 80px;
-    }
-
-    .page-title {
-      font-family: 'Noto Serif SC', 'Songti SC', serif;
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .last-updated {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 48px;
-    }
-
-    .policy-section {
-      scroll-margin-top: 84px;
-      overflow-wrap: anywhere;
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(122,148,88,0.1);
-      border-radius: 20px;
-      padding: 32px;
-      margin-bottom: 20px;
-      transition: border-color 0.3s;
-    }
-    .policy-section:hover {
-      border-color: rgba(122,148,88,0.25);
-    }
-
-    .policy-section h2 {
-      font-family: 'Noto Serif SC', 'Songti SC', serif;
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text-primary);
-    }
-
-    .policy-section h3 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-top: 20px;
-      margin-bottom: 8px;
-      color: var(--text-primary);
-    }
-
-    .policy-section p {
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      line-height: 1.9;
-      margin-bottom: 10px;
-    }
-
-    .policy-section ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .policy-section ul li {
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      line-height: 1.9;
-      padding-left: 20px;
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    .policy-section ul li::before {
-      content: '';
-      position: absolute;
-      left: 4px;
-      top: 11px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--matcha-light);
-    }
-
-    .toc {
-      background: rgba(122,148,88,0.06);
-      border: 1px solid rgba(122,148,88,0.12);
-      border-radius: 16px;
-      padding: 24px 28px;
-      margin-bottom: 32px;
-    }
-    .toc-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .toc ol {
-      padding-left: 20px;
-    }
-    .toc ol li {
-      margin-bottom: 6px;
-    }
-    .toc ol li a {
-      font-size: 14px;
-      color: var(--matcha-dark);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .toc ol li a:hover {
-      color: var(--matcha);
-      text-decoration: underline;
-    }
-
-    /* ── Footer ── */
-    footer {
-      padding: 48px 24px;
-      text-align: center;
-      border-top: 1px solid rgba(122,148,88,0.1);
-    }
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      justify-content: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .footer-links a {
-      font-size: 13px;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--matcha-dark); }
-    .footer-copy {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 768px) {
-      .header-inner { padding: 12px 16px; }
-      .content { padding: 100px 16px 60px; }
-      .policy-section { padding: 24px; }
-    }
-    @media (max-width: 480px) {
-      .logo-text { font-size: 15px; }
-      nav { gap: 12px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>纽约禅学社 · 隐私政策</title>
+  <meta name="description" content="纽约禅学社应用隐私政策">
+  <link rel="icon" href="app-icon.png">
+  <link rel="stylesheet" href="app-site.css">
 </head>
 <body>
-
-  <!-- Header -->
-  <header id="header">
-    <div class="header-inner">
-      <a href="index.html" class="logo">
-        <img class="logo-icon-img" src="app-icon.png" alt="纽约禅学社" />
-        <span class="logo-text">纽约禅学社</span>
-      </a>
-      <nav>
-        <a href="index.html">首页</a>
-        <a href="privacy.html" style="color: var(--matcha-dark);">隐私政策</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Content -->
-  <main class="content">
+<header class="wrap" id="header">
+  <a class="brand" href="index.html"><img src="app-icon.png" width="36" height="36" alt="">纽约禅学社</a>
+  <nav aria-label="网站导航">
+    <a href="index.html">App 介绍</a>
+    <a href="support.html">技术支持</a>
+    <a href="privacy.html" aria-current="page">隐私政策</a>
+  </nav>
+</header>
+<main class="content">
     <h1 class="page-title">隐私政策</h1>
     <p class="last-updated">最后更新于 2026 年 12 月 4 日</p>
 
@@ -370,23 +138,13 @@
     </section>
 
   </main>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-links">
-      <a href="index.html">首页</a>
-      <a href="privacy.html">隐私政策</a>
-      <a href="mailto:nyzencluballiance@gmail.com">联系我们</a>
-    </div>
-    <div class="footer-copy">&copy; 2026 纽约禅学社. All rights reserved.</div>
-  </footer>
-
-  <script>
-    const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    });
-  </script>
-
+<footer class="wrap" id="about">
+  <span>© 纽约禅学社联盟</span>
+  <nav aria-label="页脚">
+    <a href="index.html">App 介绍</a>
+    <a href="support.html">技术支持</a>
+    <a href="privacy.html">隐私政策</a>
+  </nav>
+</footer>
 </body>
 </html>

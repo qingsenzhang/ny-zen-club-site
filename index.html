@@ -1,452 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>纽约禅学社</title>
-  <meta name="description" content="纽约禅学社 — 佛子修行助手，记录功课、阅读经典、精进菩提。" />
-  <link rel="icon" type="image/png" href="app-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --matcha: #7A9458;
-      --matcha-light: #9AB87A;
-      --matcha-dark: #5E7A3A;
-      --incense: #8D7B68;
-      --cream: #FAF8F5;
-      --paper: #F5F0E8;
-      --text-primary: #2D2D2D;
-      --text-secondary: #52525B;
-      --text-muted: #8A8A8E;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-primary);
-      background: var(--cream);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Header ── */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: rgba(250, 248, 245, 0.85);
-      border-bottom: 1px solid rgba(122, 148, 88, 0.12);
-      transition: box-shadow 0.3s;
-    }
-    header.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.06); }
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-    .logo-icon-img {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-    .logo-text {
-      font-family: 'Noto Serif SC', serif;
-      font-size: 18px;
-      font-weight: 700;
-    }
-    nav { display: flex; gap: 28px; align-items: center; }
-    nav a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--matcha-dark); }
-
-    /* ── Hero ── */
-    .hero {
-      padding: 160px 24px 80px;
-      text-align: center;
-      background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(122,148,88,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero h1 {
-      font-family: 'Noto Serif SC', serif;
-      font-size: clamp(32px, 5vw, 52px);
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 20px;
-      letter-spacing: 2px;
-    }
-    .hero h1 span { color: var(--matcha); }
-    .hero p {
-      font-size: clamp(16px, 2vw, 19px);
-      color: var(--text-secondary);
-      max-width: 540px;
-      margin: 0 auto 40px;
-      line-height: 1.8;
-    }
-    .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 32px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.25s;
-    }
-    .btn-primary {
-      background: var(--matcha);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(122,148,88,0.3);
-    }
-    .btn-primary:hover {
-      background: var(--matcha-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 24px rgba(122,148,88,0.4);
-    }
-    .btn-secondary {
-      background: rgba(122,148,88,0.1);
-      color: var(--matcha-dark);
-    }
-    .btn-secondary:hover { background: rgba(122,148,88,0.18); }
-
-    /* ── Screenshots Carousel ── */
-    .screenshots {
-      padding: 40px 24px 80px;
-      overflow: hidden;
-    }
-    .screenshots-track {
-      display: flex;
-      gap: 24px;
-      justify-content: center;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      padding: 20px 0;
-      scrollbar-width: none;
-    }
-    .screenshots-track::-webkit-scrollbar { display: none; }
-    .screenshot-item {
-      flex: 0 0 auto;
-      scroll-snap-align: center;
-      text-align: center;
-    }
-    .screenshot-item img {
-      width: 280px;
-      height: auto;
-      border-radius: 24px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .screenshot-item img:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-    }
-    .screenshot-label {
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* ── Features ── */
-    .features {
-      padding: 80px 24px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .section-title {
-      font-family: 'Noto Serif SC', serif;
-      font-size: clamp(24px, 3.5vw, 36px);
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .section-subtitle {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 56px;
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .feature-card {
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(122,148,88,0.1);
-      border-radius: 20px;
-      padding: 32px;
-      transition: all 0.3s;
-    }
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.06);
-      border-color: rgba(122,148,88,0.25);
-    }
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      margin-bottom: 18px;
-    }
-    .feature-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .feature-card p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-
-    /* ── About ── */
-    .about {
-      padding: 80px 24px;
-      background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
-    }
-    .about-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .about-inner p {
-      font-size: 16px;
-      color: var(--text-secondary);
-      line-height: 2;
-      margin-bottom: 16px;
-    }
-    .about-quote {
-      font-family: 'Noto Serif SC', serif;
-      font-size: 20px;
-      color: var(--incense);
-      margin: 40px 0 8px;
-      font-style: italic;
-    }
-    .about-quote-source {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* ── Footer ── */
-    footer {
-      padding: 48px 24px;
-      text-align: center;
-      border-top: 1px solid rgba(122,148,88,0.1);
-    }
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      justify-content: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .footer-links a {
-      font-size: 13px;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--matcha-dark); }
-    .footer-copy {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 768px) {
-      .header-inner { padding: 12px 16px; }
-      nav { gap: 16px; }
-      nav a { font-size: 13px; }
-      .hero { padding: 130px 16px 60px; }
-      .screenshot-item img { width: 240px; }
-      .features { padding: 60px 16px; }
-      .features-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      .logo-text { font-size: 15px; }
-      nav { gap: 12px; }
-      .screenshot-item img { width: 200px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>纽约禅学社 · App 介绍</title>
+  <meta name="description" content="纽约禅学社 iPhone 应用，陪你记录每日定课、静坐计时、阅读佛学文章，与同修共同发愿。">
+  <link rel="icon" href="app-icon.png">
+  <link rel="stylesheet" href="app-site.css">
 </head>
 <body>
+<header class="wrap">
+  <a class="brand" href="index.html"><img src="app-icon.png" width="36" height="36" alt="">纽约禅学社</a>
+  <nav aria-label="网站导航">
+    <a href="index.html" aria-current="page">App 介绍</a>
+    <a href="support.html">技术支持</a>
+    <a href="privacy.html">隐私政策</a>
+  </nav>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1>每日做功课<br>看菩提树生长</h1>
+    <p>记下一炷香的静坐、一部经的诵读。<br>在纽约禅学社，和同修一起养成每日定课的习惯。</p>
+    <a class="btn" href="https://apps.apple.com/app/id6758646996">在 App Store 下载 <span aria-hidden="true">↗</span></a>
+  </div>
+  <img class="tree" src="assets/bodhi.jpg" alt="App 中长成的菩提树">
+</section>
+<section class="topics" id="features" aria-label="主要功能">
+  <div><h2>定课与静坐</h2><p>记录静坐、诵经和礼佛，回看累计进度。静坐前设好时长，结束时有钟声提醒。</p></div>
+  <div><h2>发愿与共修</h2><p>邀好友共同发愿，约定每日或累计目标。坚持打卡、积累经验，让菩提树渐渐长大。</p></div>
+  <div><h2>日历与学佛</h2><p>查看佛菩萨圣诞、斋日和社团活动。阅读经典导读，记下心得，也可下载文章离线阅读。</p></div>
+</section>
+<section id="screenshots">
+  <h2>3.0.0 界面预览</h2>
+  <p>截图使用示例数据。当前可下载的版本以 <a href="https://apps.apple.com/app/id6758646996">App Store 产品页</a>为准。</p>
+  <div class="shots" tabindex="0" role="region" aria-label="三个界面预览，小屏可横向滚动">
+    <figure><img loading="lazy" src="assets/home.webp" width="660" height="1434" alt="今日礼佛目标、打卡进度和静坐计时入口"><figcaption>今日功课</figcaption></figure>
+    <figure><img loading="lazy" src="assets/calendar.webp" width="660" height="1434" alt="公历和农历月历，下方显示当天的佛教节日"><figcaption>佛子日历</figcaption></figure>
+    <figure><img loading="lazy" src="assets/learning.webp" width="660" height="1434" alt="学佛资源中的精选文章与专题合集"><figcaption>学佛资源</figcaption></figure>
+  </div>
+</section>
 
-  <!-- Header -->
-  <header id="header">
-    <div class="header-inner">
-      <a href="/" class="logo">
-        <img class="logo-icon-img" src="app-icon.png" alt="纽约禅学社" />
-        <span class="logo-text">纽约禅学社</span>
-      </a>
-      <nav>
-        <a href="#features">功能</a>
-        <a href="#about">关于</a>
-        <a href="privacy.html">隐私政策</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero">
-    <h1>佛子修行<span>精进</span>助手</h1>
-    <p>记录每日功课，阅览佛学经典，追踪菩提成长。<br/>纽约禅学社，陪伴您的修行之路。</p>
-    <div class="hero-buttons">
-      <a href="#screenshots" class="btn btn-primary">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        预览截图
-      </a>
-      <a href="#features" class="btn btn-secondary">了解更多</a>
-    </div>
-  </section>
-
-  <!-- Screenshots -->
-  <section class="screenshots" id="screenshots">
-    <div class="screenshots-track">
-      <div class="screenshot-item">
-        <img src="screenshots/home.png" alt="主页 — 今日功课与法语推送" loading="lazy" />
-        <div class="screenshot-label">主页</div>
-      </div>
-      <div class="screenshot-item">
-        <img src="screenshots/bodhi-tree.png" alt="菩提树计划 — 等级与徽章" loading="lazy" />
-        <div class="screenshot-label">菩提树</div>
-      </div>
-      <div class="screenshot-item">
-        <img src="screenshots/calendar.png" alt="佛子日历 — 农历与佛教节日" loading="lazy" />
-        <div class="screenshot-label">佛子日历</div>
-      </div>
-      <div class="screenshot-item">
-        <img src="screenshots/learning.png" alt="学佛资源 — 经典文章与搜索" loading="lazy" />
-        <div class="screenshot-label">学佛资源</div>
-      </div>
-      <div class="screenshot-item">
-        <img src="screenshots/reader.png" alt="经典阅读器" loading="lazy" />
-        <div class="screenshot-label">经典阅读</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="features" id="features">
-    <h2 class="section-title">核心功能</h2>
-    <p class="section-subtitle">一款为佛子修行量身打造的全方位应用</p>
-    <div class="features-grid">
-
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(122,148,88,0.12)">🧘</div>
-        <h3>功课记录与打卡</h3>
-        <p>支持静坐、诵经、念佛、持咒、礼佛等多种修行方式。每日定课打卡，内置禅修计时器，随时开始静坐。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(141,123,104,0.12)">📅</div>
-        <h3>佛子日历</h3>
-        <p>完整农历与公历对照，标注佛教节日、菩萨圣诞、六斋日。多校历支持，不错过每一个重要日子。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(122,148,88,0.12)">🌳</div>
-        <h3>菩提树计划</h3>
-        <p>修行积累经验值，浇灌您的专属菩提树。连续打卡获得倍数加成，解锁丰富徽章成就，见证修行成长。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(141,123,104,0.12)">📚</div>
-        <h3>学佛资源</h3>
-        <p>丰富的经典文章与祖师开示，智能推荐与混合搜索。支持离线下载、阅读笔记、书签收藏，随时随地闻法。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(122,148,88,0.12)">🏆</div>
-        <h3>挑战与社区</h3>
-        <p>参加月度和年度修行挑战，社区法讯交流。扫码签到线下活动，排行榜激励精进，与同修共同成长。</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(141,123,104,0.12)">🔔</div>
-        <h3>智能提醒</h3>
-        <p>自定义修行提醒，iOS 小组件与实况活动支持。禅修计时实时显示在锁屏，不忘初心，精进不懈。</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="about" id="about">
-    <div class="about-inner">
-      <h2 class="section-title">关于我们</h2>
-      <p style="margin-top: 24px;">
-        我们致力于将佛学修行与现代科技相结合，为佛弟子提供一个便捷、专注的修行工具。
-      </p>
-      <p>
-        无论您是初学入门，还是长期精进的修行者，这款应用都能陪伴您记录功课、研读经典，在忙碌的生活中保持正念与精进。
-      </p>
-      <div class="about-quote">「应无所住而生其心」</div>
-      <div class="about-quote-source">—— 《金刚经》</div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-links">
-      <a href="privacy.html">隐私政策</a>
-      <a href="mailto:nyzencluballiance@gmail.com">联系我们</a>
-    </div>
-    <div class="footer-copy">&copy; 2026 纽约禅学社. All rights reserved.</div>
-  </footer>
-
-  <script>
-    // Header scroll effect
-    const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    });
-  </script>
-
+</main>
+<footer class="wrap" id="about">
+  <span>© 纽约禅学社联盟</span>
+  <nav aria-label="页脚">
+    <a href="index.html">App 介绍</a>
+    <a href="support.html">技术支持</a>
+    <a href="privacy.html">隐私政策</a>
+  </nav>
+</footer>
 </body>
 </html>
+
