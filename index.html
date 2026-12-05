@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>纽约禅学社 · App 介绍</title>
-  <meta name="description" content="纽约禅学社 iPhone 应用，陪你记录每日定课、静坐计时、阅读佛学文章，与同修共同发愿。">
+  <meta name="description" content="纽约禅学社 iPhone 应用，记录每日定课、与师兄共修、查看菩提树成长，查阅佛子日历与学佛资源。">
   <link rel="icon" href="app-icon.png">
   <link rel="stylesheet" href="app-site.css">
+  <link rel="stylesheet" href="intro.css">
+  <script src="preview.js" defer></script>
 </head>
 <body>
 <header class="wrap">
@@ -18,29 +20,69 @@
   </nav>
 </header>
 <main class="wrap">
-<section class="hero">
-  <div>
-    <h1>每日做功课<br>看菩提树生长</h1>
-    <p>记下一炷香的静坐、一部经的诵读。<br>在纽约禅学社，和同修一起养成每日定课的习惯。</p>
-    <a class="btn" href="https://apps.apple.com/app/id6758646996">在 App Store 下载 <span aria-hidden="true">↗</span></a>
+<section id="features" class="cover art">
+  <div class="intro">
+    <h1><img src="assets/title.svg" alt="静坐一支香"></h1>
+    <p>木鱼声起，开始今日的静坐。<br>记下功课，与师兄共修，看菩提树成长。</p>
+    <div class="links">
+      <a class="download" href="https://apps.apple.com/app/id6758646996">在 App Store 下载 <span aria-hidden="true">↗</span></a>
+      <a href="#screenshots">界面预览 <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
-  <img class="tree" src="assets/bodhi.jpg" alt="App 中长成的菩提树">
+  <img class="painting" src="assets/bamboo-meditation.webp" width="850" height="760" alt="竹林溪畔的静坐者">
 </section>
-<section class="topics" id="features" aria-label="主要功能">
-  <div><h2>定课与静坐</h2><p>记录静坐、诵经和礼佛，回看累计进度。静坐前设好时长，结束时有钟声提醒。</p></div>
-  <div><h2>发愿与共修</h2><p>邀好友共同发愿，约定每日或累计目标。坚持打卡、积累经验，让菩提树渐渐长大。</p></div>
-  <div><h2>日历与学佛</h2><p>查看佛菩萨圣诞、斋日和社团活动。阅读经典导读，记下心得，也可下载文章离线阅读。</p></div>
-</section>
-<section id="screenshots">
-  <h2>3.0.0 界面预览</h2>
-  <p>截图使用示例数据。当前可下载的版本以 <a href="https://apps.apple.com/app/id6758646996">App Store 产品页</a>为准。</p>
-  <div class="shots" tabindex="0" role="region" aria-label="三个界面预览，小屏可横向滚动">
-    <figure><img loading="lazy" src="assets/home.webp" width="660" height="1434" alt="今日礼佛目标、打卡进度和静坐计时入口"><figcaption>今日功课</figcaption></figure>
-    <figure><img loading="lazy" src="assets/calendar.webp" width="660" height="1434" alt="公历和农历月历，下方显示当天的佛教节日"><figcaption>佛子日历</figcaption></figure>
-    <figure><img loading="lazy" src="assets/learning.webp" width="660" height="1434" alt="学佛资源中的精选文章与专题合集"><figcaption>学佛资源</figcaption></figure>
+<section id="screenshots" aria-labelledby="gallery-heading">
+  <div class="gallery-head">
+    <h2 id="gallery-heading">界面预览</h2>
+    <p><span>左右滑动浏览，</span>点按截图可放大</p>
   </div>
+  <div class="screens" tabindex="0" role="region" aria-label="八张界面预览">
+    <figure>
+      <a class="screen" href="assets/home.webp?v=2" aria-label="放大每日定课截图"><img src="assets/home.webp?v=2" width="990" height="2151" loading="lazy" alt="每日定课"></a>
+      <figcaption><h3>每日定课</h3><p>记下今天的静坐、诵经与礼佛</p></figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="assets/timer.webp" aria-label="放大静坐计时截图"><img src="assets/timer.webp" width="990" height="2151" loading="lazy" alt="静坐计时"></a>
+      <figcaption><h3>静坐计时</h3><p>木鱼提示开始，引磬提示结束</p></figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="assets/tree.webp" aria-label="放大菩提树截图"><img src="assets/tree.webp" width="990" height="2151" loading="lazy" alt="菩提树"></a>
+      <figcaption><h3>菩提树</h3><p>回顾修行记录，看菩提树成长</p></figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="assets/community.webp" aria-label="放大与师兄共修截图"><img src="assets/community.webp" width="990" height="2151" loading="lazy" alt="与师兄共修"></a>
+      <figcaption><h3>与师兄共修</h3><p>共同发愿，约定每日或累计目标</p></figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="assets/month.webp" aria-label="放大公历农历对照截图"><img src="assets/month.webp" width="990" height="2151" loading="lazy" alt="公历农历对照"></a>
+      <figcaption><h3>公历农历对照</h3><p>查看佛菩萨圣诞、斋日与社团活动</p></figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="assets/learning.webp?v=2" aria-label="放大学佛资源截图"><img src="assets/learning.webp?v=2" width="990" height="2151" loading="lazy" alt="学佛资源"></a>
+      <figcaption><h3>学佛资源</h3><p>按主题阅读佛学文章与经典导读</p></figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="assets/shelf.webp" aria-label="放大经文书架截图"><img src="assets/shelf.webp" width="990" height="2151" loading="lazy" alt="经文书架"></a>
+      <figcaption><h3>经文书架</h3><p>选择经本，开始今日诵读</p></figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="assets/reading.webp" aria-label="放大经文阅读截图"><img src="assets/reading.webp" width="990" height="2151" loading="lazy" alt="经文阅读"></a>
+      <figcaption><h3>经文阅读</h3><p>调整字号，静心读经</p></figcaption>
+    </figure>
+  </div>
+  <p class="version">截图为 3.0.0 版，使用示例数据。当前可下载的版本以 <a href="https://apps.apple.com/app/id6758646996">App Store</a> 为准。</p>
 </section>
-
+<dialog aria-label="界面截图">
+  <div class="viewer">
+    <img alt="">
+    <div class="controls">
+      <button type="button" aria-label="上一张">←</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="下一张">→</button>
+      <button type="button" aria-label="关闭" autofocus>×</button>
+    </div>
+  </div>
+</dialog>
 </main>
 <footer class="wrap" id="about">
   <span>© 纽约禅学社联盟</span>
@@ -52,4 +94,3 @@
 </footer>
 </body>
 </html>
-

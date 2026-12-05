@@ -1,0 +1,155 @@
+:root { --ink: #30362a; --green: #4b5c34; --border: #dcd6c8; }
+body { background: #faf6ee; }
+.cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: center;
+}
+.cover h1 img {
+  display: block;
+  width: 94%;
+  margin-left: -1%;
+}
+.intro p {
+  font: 500 clamp(1.13rem,1.8vw,1.5rem)/1.9 var(--serif);
+  letter-spacing: .05em; text-wrap: balance;
+  margin: 1.25rem 0 2.1rem;
+}
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 48px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.links .download {
+  background: var(--green);
+  color: white;
+  border-radius: 32px;
+  padding: .8rem 1.55rem;
+}
+.download:hover { background: var(--ink); }
+.links a + a:hover { text-decoration: underline; }
+.cover.art { min-height: min(51vw,36rem); }
+.painting {
+  width: 112%;
+  height: auto;
+  margin-left: -1%;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to right, transparent,black 30%,black 93%,transparent);
+  mask-image: linear-gradient(to right, transparent,black 30%,black 93%,transparent);
+}
+.screen img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+#screenshots { padding: 3.5rem 0; }
+.gallery-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.gallery-head h2 { font-size: 2.1rem; }
+.gallery-head span { display: none; }
+.screens {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 3rem 3%;
+  padding: 2.4rem 0;
+}
+.screen { display: block; border-radius: 2rem; }
+.screen img {
+  border-color: #cfc3af;
+  border-radius: 14% / 6.5%;
+  margin: 0;
+  box-shadow: 0 9px 22px -12px #77532844;
+}
+.screen:hover img { border-color: #8c785f; }
+figcaption h3 {
+  font: 600 1.35rem/1.4 var(--serif);
+  color: var(--ink);
+  letter-spacing: .06em;
+  margin: 1.3rem 0 .35rem;
+}
+figcaption p,.version,.gallery-head p { font-size: .93rem; }
+figcaption p { text-wrap: balance; }
+.version { text-align: center; }
+dialog {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  max-width: 96vw;
+  max-height: 98vh;
+  max-height: 98dvh;
+}
+dialog::backdrop { background: #191812e8; }
+body:has(dialog[open]) { overflow: hidden; }
+.viewer { display: grid; justify-items: center; gap: .8rem; }
+.viewer img {
+  max-width: 92vw;
+  max-height: calc(95vh - 62px);
+  max-height: calc(95dvh - 62px);
+  border-radius: 12% / 5.5%;
+}
+.controls {
+  color: white;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+.controls span { min-width: min(40vw,11rem); }
+.controls button {
+  width: 44px;
+  height: 44px;
+  font-size: 1.35rem;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.controls button:last-child { margin: 0 .35rem 0 .75rem; background: #ffffff24; }
+.controls button:hover { background: #ffffff35; }
+@media (max-width: 60rem) {
+  .screens { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .links { gap: .8rem 1.1rem; }
+  .links .download { padding: .65rem 1.2rem; }
+}
+@media (max-width: 48rem) {
+  .cover { display: block; text-align: center; }
+  .intro { padding-top: 2.4rem; }
+  .intro h1 img { margin: 0 auto; max-width: 22rem; }
+  .intro p { font-size: 1.07rem; letter-spacing: .02em; margin: .85rem 0 1.35rem; }
+  .links { justify-content: center; font-size: .94rem; }
+  .links a { gap: .4rem; }
+  .painting {
+    display: block;
+    width: 113%;
+    max-width: 36rem;
+    margin: 1.4rem auto 0 max(-6.5%, calc(50% - 18rem));
+  }
+  #screenshots { padding: 2.2rem 0; }
+  .gallery-head { display: block; }
+  .gallery-head h2 { font-size: 1.72rem; }
+  .gallery-head p { margin-top: .5rem; }
+  .gallery-head span { display: inline; }
+  .screens {
+    margin: 0 -6vw 1.4rem;
+    padding: 1.65rem 6vw;
+    overflow-x: auto;
+    gap: 1.35rem;
+    grid-template-columns: repeat(8,min(70vw,16rem));
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 6vw;
+  }
+  .version { text-align: left; }
+  .controls span { font-size: .9rem; }
+}
